@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reader</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+
+<body>
+  <header>
+    <button id="contents" disabled title="Table of contents (T)" aria-label="Reader table of contents"
+      aria-expanded="false" aria-controls="sidebar">Reader</button>
+    <button id="title" title="Open another book" aria-description="Open another book"><span></span><span
+        id="total"></span></button>
+    <button popovertarget="settings" title="Reading preferences" aria-label="Reading preferences">Aa</button>
+    <button id="fullscreen" title="Toggle fullscreen (F)" aria-label="Toggle fullscreen">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"
+        aria-hidden="true">
+        <path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5" />
+      </svg>
+    </button>
+  </header>
+  <input id="file" type="file" accept=".md" hidden>
+  <main>
+    <section id="welcome">
+      <h1>Your reading room</h1>
+      <p>Choose a Markdown file to start reading.</p>
+      <button id="choose">Open a book</button>
+      <small>This browser remembers your last book.</small>
+    </section>
+    <aside id="sidebar" hidden>
+      <div>Contents<button id="close" aria-label="Close contents">×</button></div>
+      <nav aria-label="Book contents"></nav>
+    </aside>
+    <article tabindex="-1"></article>
+  </main>
+  <footer>
+    <progress value="0" aria-label="Reading progress"></progress>
+    <span id="percent"></span>
+  </footer>
+  <form id="settings" popover>
+    <div>Reading preferences<button type="button" popovertarget="settings" aria-label="Close preferences">×</button>
+    </div>
+    <label>Theme<select name="theme">
+        <option>Light</option>
+        <option>Dark</option>
+      </select></label>
+    <label>Typeface<select name="font">
+        <option>Serif</option>
+        <option>Sans serif</option>
+        <option>Monospace</option>
+      </select></label>
+    <label>Font size <span></span><input type="range" name="size" data-unit="px" min="14" max="36" value="20"></label>
+    <label>Line spacing <span></span><input type="range" name="spacing" min="1.2" max="2.4" step=".05"
+        value="1.65"></label>
+    <label>Text width <span></span><input type="range" name="width" data-unit="ch" min="36" max="90" value="68"></label>
+    <button type="reset">Reset to defaults</button>
+    <button type="button" id="forget">Close and forget saved copy</button>
+  </form>
+  <div id="notice" role="status" hidden></div>
+</body>
+
+</html>
